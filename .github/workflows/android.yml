@@ -23,13 +23,21 @@ jobs:
 
       - run: npm install -g cordova
 
-      - run: npm install || true
+      # 👉 MOVE INTO app3 FOLDER
+      - name: Enter app folder
+        run: cd app3 && ls
 
-      - run: cordova platform add android
+      # 👉 INSTALL DEPENDENCIES
+      - run: cd app3 && npm install || true
 
-      - run: cordova build android
+      # 👉 ADD ANDROID PLATFORM
+      - run: cd app3 && cordova platform add android
 
+      # 👉 BUILD APK
+      - run: cd app3 && cordova build android
+
+      # 👉 UPLOAD APK
       - uses: actions/upload-artifact@v4
         with:
           name: APK
-          path: platforms/android/app/build/outputs/apk/debug/app-debug.apk
+          path: app3/platforms/android/app/build/outputs/apk/debug/app-debug.apk
