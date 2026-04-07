@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="com.salims.app3" version="1.0.0"
+    xmlns="http://www.w3.org/ns/widgets"
+    xmlns:cdv="http://cordova.apache.org/ns/1.0">
+
+    <name>app3</name>
+
+    <description>
+        Sell used phones Kenya
+    </description>
+
+    <author email="you@example.com">
+        Salim
+    </author>
+
+    <!-- Default icon -->
+    <icon src="res/usk.png" />
+
+    <!-- Android icons -->
+    <platform name="android">
+        <icon src="res/usk.png" density="ldpi" />
+        <icon src="res/usk.png" density="mdpi" />
+        <icon src="res/usk.png" density="hdpi" />
+        <icon src="res/usk.png" density="xhdpi" />
+        <icon src="res/usk.png" density="xxhdpi" />
+        <icon src="res/usk.png" density="xxxhdpi" />
+    </platform>
+
+</widget>

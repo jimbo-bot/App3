@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>App3 - Phone Market</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #eef;
+  padding: 15px;
+}
+
+h2 {
+  text-align: center;
+}
+
+form, .admin {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 15px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  background: blue;
+  color: white;
+  border: none;
+}
+
+#adminData {
+  margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Sell Used Phone (Kenya)</h2>
+
+<form id="form">
+  <input type="text" id="phone" placeholder="Phone Number" required>
+  <input type="text" id="ram" placeholder="RAM (e.g 4GB)" required>
+  <input type="text" id="storage" placeholder="Storage (e.g 64GB)" required>
+  <input type="text" id="location" placeholder="Location" required>
+  <textarea id="comment" placeholder="Comment"></textarea>
+  <button type="submit">Submit</button>
+</form>
+
+<div class="admin">
+  <button onclick="loadData()">Admin Dashboard (View Data)</button>
+  <div id="adminData"></div>
+</div>
+
+<script>
+const API = "https://YOUR_RAILWAY_URL/api";
+
+// Submit form
+document.getElementById("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const data = {
+    phone: phone.value,
+    ram: ram.value,
+    storage: storage.value,
+    location: location.value,
+    comment: comment.value
+  };
+
+  const res = await fetch(API + "/phones", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(data)
+  });
+
+  const result = await res.json();
+  alert(result.message);
+});
+
+// Load admin data
+async function loadData() {
+  const res = await fetch(API + "/phones");
+  const data = await res.json();
+
+  let html = "";
+  data.forEach(d => {
+    html += `<p>
+      📱 ${d.phone} | ${d.ram} | ${d.storage} <br>
+      📍 ${d.location} <br>
+      💬 ${d.comment}
+    </p><hr>`;
+  });
+
+  document.getElementById("adminData").innerHTML = html;
+}
+</script>
+
+</body>
+</html>
